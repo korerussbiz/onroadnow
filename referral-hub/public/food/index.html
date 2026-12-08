@@ -1,295 +1,102 @@
 <!DOCTYPE html><html lang="en"><head>
-
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="google-adsense-account" content="ca-pub-2772533792093956" />
-  <title>OnRoadNow Food, Delivery & Global Deals</title>
-  <script async src="https://onroadnow-ggpe.vercel.app/crypto/crypto/googlesyndication.com" crossorigin="anonymous"></script>
-  <style>
-    body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; background: #0f172a; color: #f8fafc; }
-    h1, h2 { color: #f7931a; margin-top: 0; }
-    .nav { display: flex; gap: 10px; flex-wrap: wrap; background: #1e293b; padding: 12px; border-radius: 10px; margin-bottom: 16px; }
-    .nav a { color: #38bdf8; text-decoration: none; font-weight: 700; }
-    .ad-banner { background: #020617; border: 1px dashed #475569; padding: 12px; text-align: center; margin-bottom: 18px; border-radius: 10px; overflow: hidden; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-bottom: 24px; }
-    .card { background: #1e293b; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
-    .card img { width: 100%; height: 180px; object-fit: cover; background: #334155; }
-    .card-body { padding: 14px; }
-    .tag { display: inline-block; background: #0284c7; color: #fff; font-size: 12px; padding: 3px 8px; border-radius: 6px; margin-bottom: 6px; }
-    .btn { display: block; text-align: center; padding: 11px; background: #22c55e; color: #052e16; font-weight: 700; text-decoration: none; border-radius: 8px; margin-top: 10px; border: none; width: 100%; cursor: pointer; font-size: 15px; }
-    .btn-alt { background: #f7931a; color: #000; }
-    input, button { width: 100%; padding: 11px; margin: 6px 0; border-radius: 8px; border: 1px solid #334155; box-sizing: border-box; font-size: 15px; }
-    input { background: #0f172a; color: #fff; }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local Food & Cookshops — KorerussBiz</title>
+<meta name="description" content="Local cookshops and food spots around Ramble Hill and Gordon's Crossing, Jamaica. Photos, directions, and what to expect.">
 <link rel="canonical" href="https://onroadnow.pages.dev/food/">
-
 <link rel="stylesheet" href="/layout.css">
-
-<!-- Open Graph / social preview -->
-<meta property="og:type" content="website">
-<meta property="og:title" content="OnRoadNow Food, Delivery & Global Deals">
-<meta property="og:description" content="Tools, film project, remote jobs with pay rates, music.">
-<meta property="og:url" content="https://onroadnow.pages.dev/food/">
-<meta property="og:image" content="https://onroadnow.pages.dev/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:site_name" content="KorerussBiz">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="OnRoadNow Food, Delivery & Global Deals">
-<meta name="twitter:description" content="Tools, film project, remote jobs with pay rates, music.">
-<meta name="twitter:image" content="https://onroadnow.pages.dev/og-image.jpg">
-<meta name="twitter:site" content="@korerussbiz">
-<meta name="twitter:creator" content="@korerussbiz">
-<link rel="me" href="https://x.com/korerussbiz">
-<link rel="me" href="https://www.youtube.com/channel/UCaidmoLam-G9ZwVVi3Xcpwg">
-<link rel="me" href="https://t.me/korerussbiz0">
-<link rel="me" href="https://t.me/+UmxXhJTKFCIxNDhh">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"KorerussBiz","url":"https://onroadnow.pages.dev/","logo":"https://onroadnow.pages.dev/og-image.jpg","sameAs":["https://x.com/korerussbiz","https://www.youtube.com/channel/UCaidmoLam-G9ZwVVi3Xcpwg","https://t.me/korerussbiz0","https://t.me/+UmxXhJTKFCIxNDhh","https://koreruss-music.vercel.app"]}</script>
+<style>
+.vendor-card{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:14px;overflow:hidden;margin:1.2rem 0;max-width:640px}
+.vendor-photo{width:100%;height:260px;object-fit:cover;display:block;background:#141414}
+.vendor-photo-fallback{width:100%;height:260px;display:flex;align-items:center;justify-content:center;background:#141414;color:#555;font-size:.9em;text-align:center;padding:1rem}
+.vendor-body{padding:1.1rem 1.2rem}
+.vendor-body h2{margin:0 0 .3rem;color:#f7931a;font-size:1.25em}
+.vendor-meta{color:#8a8a8a;font-size:.85em;margin:.2rem 0}
+.vendor-body p{color:#c8c8c8;font-size:.92em;line-height:1.55;margin:.7rem 0}
+.vendor-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.9rem}
+.vendor-actions a{display:inline-block;padding:.55rem 1rem;border-radius:8px;text-decoration:none;font-weight:600;font-size:.88em}
+.btn-map{background:#f7931a;color:#000}
+.btn-directions{background:#1a1a1a;color:#f7931a;border:1px solid #f7931a}
+.map-wrap{border-radius:12px;overflow:hidden;border:1px solid #2a2a2a;margin:.8rem 0}
+.map-wrap iframe{display:block;width:100%;height:280px;border:0}
+.status-badge{display:inline-block;padding:.15rem .55rem;border-radius:10px;font-size:.72em;background:#1f3a1f;color:#9bff9b;margin-left:.4rem}
+</style>
 <link rel="alternate" type="application/rss+xml" title="KorerussBiz" href="/rss.xml">
 </head><body>
 <div class="app">
 <aside class="sidebar">
   <a href="/" class="brand">⚡ KorerussBiz</a>
-  <h3>Explore</h3><a href="/" class="nav-item"><span class="emoji">🏠</span>Home</a><a href="/crypto/" class="nav-item"><span class="emoji">₿</span>Crypto</a><a href="/music/" class="nav-item"><span class="emoji">🎵</span>Music</a><a href="/shop/" class="nav-item"><span class="emoji">🛍️</span>Shop</a><a href="/signals/" class="nav-item"><span class="emoji">📈</span>Signals</a>
-  <h3>Contact</h3><a href="/support/" class="nav-item"><span class="emoji">💬</span>Support</a><a href="/customer-service/" class="nav-item"><span class="emoji">✉️</span>Customer Service</a><a href="/telemarketing/" class="nav-item"><span class="emoji">📞</span>Telemarketing</a>
-  <h3>More</h3><a href="/join/" class="nav-item"><span class="emoji">🔗</span>Join</a><a href="/ai/" class="nav-item"><span class="emoji">🤖</span>AI Search</a><a href="/legacy/" class="nav-item"><span class="emoji">📁</span>Legacy</a>
+  <h3>Explore</h3>
+  <a href="/" class="nav-item"><span class="emoji">🏠</span>Home</a>
+  <a href="/crypto/" class="nav-item"><span class="emoji">₿</span>Crypto</a>
+  <a href="/music/" class="nav-item"><span class="emoji">🎵</span>Music</a>
+  <a href="/shop/" class="nav-item"><span class="emoji">🛍️</span>Shop</a>
+  <a href="/food/" class="nav-item active"><span class="emoji">🍲</span>Food & Cookshops</a>
+  <a href="/signals/" class="nav-item"><span class="emoji">📈</span>Signals</a>
+  <h3>Contact</h3>
+  <a href="/support/" class="nav-item"><span class="emoji">💬</span>Support</a>
+  <a href="/telemarketing/" class="nav-item"><span class="emoji">📞</span>Telemarketing</a>
   <div class="footer-links">
     <a href="/disclaimer/">Disclaimer</a>
     <a href="/calculator.html">Fee calculator</a>
-    <a href="/start/">Start here</a>
   </div>
 </aside>
 <main class="content">
+<h1>🍲 Local Food & Cookshops</h1>
+<p class="lead">Real places, real directions. Cookshops and food spots around Ramble Hill and Gordon's Crossing.</p>
 
-<nav style="background:#151922;border-bottom:1px solid #262c3a;padding:.75rem 1rem;display:flex;flex-wrap:wrap;gap:1rem;font-family:system-ui,sans-serif;font-size:.9rem">
-  <a href="/" style="color:#fff;font-weight:700;text-decoration:none">KorerussBiz Hub</a>
-  <a href="/market/" style="color:#60a5fa;text-decoration:none">MoBay Market</a>
-  <a href="/calculator.html" style="color:#60a5fa;text-decoration:none">Global Calculator</a>
-  <a href="/customer-service/" style="color:#34d399;font-weight:700;text-decoration:none">Customer Service</a>
-  <a href="https://paypal.me" target="_blank" style="color:#fbbf24;text-decoration:none">PayPal.Me</a>
-</nav>
-  <div class="nav">
-    <a href="/">🏠 Home</a>
-    <a href="/food">🍔 Food & Deals</a>
-    <a href="/shop/">🤖 Auto-Trader</a>
-    <a href="https://onroadnow-ggpe.vercel.app/crypto/crypto/pages.dev">🎵 Music</a>
-  </div>
+<div id="vendors">Loading…</div>
 
-  <h1>OnRoadNow Food, Vendor Scanner & Cashback Deals</h1>
-
-  <!-- TOP LIVE ADSTERRA BANNER -->
-  <div class="ad-banner">
-    <script type="text/javascript">
-      atOptions = {
-        'key' : '3a250a252f65294cd6db694d6e4c3edc',
-        'format' : 'iframe',
-        'height' : 90,
-        'width' : 728,
-        'params' : {}
-      };
-      document.write('<scr' + 'ipt type="text/javascript" src="//://topcreativeformat.com"></scr' + 'ipt>');
-    </script>
-  </div>
-
-  <!-- VENDOR ITEM SCANNER -->
-  <div class="card" style="padding:16px; margin-bottom:20px;">
-    <h2>Scan or Add Vendor Item</h2>
-    <input type="text" id="vName" placeholder="Vendor Name (e.g. MoBay Grill)" />
-    <input type="text" id="iName" placeholder="Item Name / Scanned Barcode" />
-    <input type="text" id="iPrice" placeholder="Price (e.g. J$1,500 / $12 USD)" />
-    <input type="text" id="iImg" placeholder="Image URL (optional)" />
-    <input type="tel" id="vPhone" placeholder="Vendor WhatsApp (default: 18768090958)" />
-    <button class="btn" onclick="addProduct()">+ Publish Item to Store</button>
-  </div>
-
-  <!-- PRODUCT GRID WITH PICTURES & REFERRAL LINKS -->
-  <h2>Order Food, Delivery & Earn Bonuses</h2>
-  <div class="grid" id="productGrid"></div>
-
-  <!-- BOTTOM LIVE ADSTERRA 300x250 BANNER -->
-  <div class="ad-banner">
-    <script type="text/javascript">
-      atOptions = {
-        'key' : '3a250a252f65294cd6db694d6e4c3edc',
-        'format' : 'iframe',
-        'height' : 250,
-        'width' : 300,
-        'params' : {}
-      };
-      document.write('<scr' + 'ipt type="text/javascript" src="//://topcreativeformat.com"></scr' + 'ipt>');
-    </script>
-  </div>
-
-  <script>
-    const starterGoods = [
-      {
-        category: "Local Hot Food",
-        title: "Jamaican Jerk Chicken & Festival Platter",
-        price: "J$1,800 / $12 USD",
-        img: "https://onroadnow-ggpe.vercel.app/crypto/crypto/unsplash.com",
-        link: "https://onroadnow-ggpe.vercel.app/crypto/crypto/wa.me",
-        cta: "Order via WhatsApp"
-      },
-      {
-        category: "Fresh Produce",
-        title: "Tropical Farm Fruit & Grocery Box",
-        price: "J$3,500 / $25 USD",
-        img: "https://onroadnow-ggpe.vercel.app/crypto/crypto/unsplash.com",
-        link: "https://onroadnow-ggpe.vercel.app/crypto/crypto/wa.me",
-        cta: "Order Delivery"
-      },
-      {
-        category: "Food Delivery Bonus",
-        title: "DoorDash Food Delivery & Discounts",
-        price: "Referral Bonus",
-        img: "https://onroadnow-ggpe.vercel.app/crypto/crypto/unsplash.com",
-        link: "/go/doordash",
-        cta: "Claim Food Deal"
-      },
-      {
-        category: "Rides & Delivery",
-        title: "Uber Rides & Express Eats",
-        price: "Invite Bonus",
-        img: "https://onroadnow-ggpe.vercel.app/crypto/crypto/unsplash.com",
-        link: "/go/uber",
-        cta: "Get Uber Bonus"
-      },
-      {
-        category: "Shopping Cashback",
-        title: "Rakuten $30 Cashback on Groceries & Tech",
-        price: "$30 Signup Bonus",
-        img: "https://onroadnow-ggpe.vercel.app/crypto/crypto/unsplash.com",
-        link: "/go/rakuten",
-        cta: "Claim $30 Bonus"
-      },
-      {
-        category: "Crypto Rewards",
-        title: "Binance & FreeBitcoin Instant Rewards",
-        price: "Earn Crypto",
-        img: "https://onroadnow-ggpe.vercel.app/crypto/crypto/unsplash.com",
-        link: "/go/binance",
-        cta: "Start Earning"
-      }
-    ];
-
-    function loadProducts() {
-      const saved = JSON.parse(localStorage.getItem("custom_goods") || "[]");
-      const all = [...saved, ...starterGoods];
-      document.getElementById("productGrid").innerHTML = all.map(item => `
-        <div class="card">
-          <img src="${item.img}" alt="${item.title}" onerror="this.src='https://onroadnow-ggpe.vercel.app/crypto/crypto/unsplash.com'" />
-          <div class="card-body">
-            <span class="tag">${item.category}</span>
-            <h3 style="margin:6px 0;">${item.title}</h3>
-            <p style="color:#4ade80; font-weight:bold; margin:4px 0;">${item.price}</p>
-            <a href="${item.link}" class="btn ${item.link.startsWith('/go/') ? 'btn-alt' : ''}">${item.cta}</a>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function addProduct() {
-      const vendor = document.getElementById("vName").value.trim();
-      const title = document.getElementById("iName").value.trim();
-      const price = document.getElementById("iPrice").value.trim();
-      const img = document.getElementById("iImg").value.trim() || "https://onroadnow-ggpe.vercel.app/crypto/crypto/unsplash.com";
-      const contact = document.getElementById("vPhone").value.trim() || "18768090958";
-
-      if (!title || !price) return alert("Enter item name and price.");
-
-      let link = contact;
-      if (!contact.startsWith("http")) {
-        const msg = encodeURIComponent(`Hi ${vendor || "OnRoadNow"}, I want to order: ${title} (${price})`);
-        link = `https://onroadnow-ggpe.vercel.app/crypto/crypto/wa.me{contact.replace(/\D/g, "")}?text=${msg}`;
-      }
-
-      const saved = JSON.parse(localStorage.getItem("custom_goods") || "[]");
-      saved.unshift({ category: vendor || "Vendor Item", title, price, img, link, cta: "Order Now" });
-      localStorage.setItem("custom_goods", JSON.stringify(saved));
-      loadProducts();
-    }
-
-    loadProducts();
-  </script>
-
-  <div class="card" style="padding:16px; margin-bottom:20px; border:2px solid #22c55e;">
-    <h2>🔥 Get Daily Cheap Food & $30 Cashback Alerts</h2>
-    <p style="margin:4px 0 10px; color:#cbd5e1;">Join our VIP list for daily Montego Bay lunch specials, wholesale grocery drops, and instant promo codes.</p>
-    <input type="text" id="vipContact" placeholder="Enter WhatsApp Number or Email" />
-    <button class="btn" onclick="joinVip()">📲 Send Me Daily Deals</button>
-  </div>
-  <script>
-    function joinVip() {
-      const c = document.getElementById('vipContact').value.trim();
-      if (!c) return alert('Enter your WhatsApp number or email first.');
-      const msg = encodeURIComponent('Hi OnRoadNow! Add me to the VIP Cheap Food & Discount Alerts list: ' + c);
-      window.open('https://onroadnow-ggpe.vercel.app/crypto/crypto/wa.me' + msg, '_blank');
-    }
-  </script>
-
-<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0;"><a href="https://onroadnow-ggpe.vercel.app/crypto/crypto/wa.me" target="_blank" style="background:#22c55e;color:#052e16;padding:8px 14px;border-radius:8px;font-weight:800;text-decoration:none;">💬 WhatsApp</a><a href="https://onroadnow-ggpe.vercel.app/crypto/crypto/t.me" target="_blank" style="background:#38bdf8;color:#082f49;padding:8px 14px;border-radius:8px;font-weight:800;text-decoration:none;">✈️ Telegram</a><a href="https://onroadnow-ggpe.vercel.app/crypto/crypto/m.me" target="_blank" style="background:#818cf8;color:#1e1b4b;padding:8px 14px;border-radius:8px;font-weight:800;text-decoration:none;">💙 Messenger</a><a href="mailto:korerussbiz@gmail.com" style="background:#f7931a;color:#000;padding:8px 14px;border-radius:8px;font-weight:800;text-decoration:none;">✉️ korerussbiz@gmail.com</a></div>
-
-<footer style="margin-top:2rem;padding:1.25rem;border-top:1px solid #333;font-family:sans-serif;font-size:0.9rem;">
-  <p><strong>Support &amp; Connect with KorerussBiz:</strong></p>
-  <p>
-    <a href="https://pages.dev" target="_blank" rel="noopener">Explore Deals &amp; Tools</a> &bull;
-    <a href="https://paypal.me" target="_blank" rel="noopener">Support via PayPal (USD)</a>
-  </p>
-  <p><strong>Crypto (ETH / USDC / USDT):</strong> <code>0xc2a49710d26e023f129c429f6494f2db04809464</code></p>
-  <p>
-    <a href="https://tiktok.com" target="_blank">TikTok</a> |
-    <a href="https://instagram.com" target="_blank">Instagram</a> |
-    <a href="https://youtube.com" target="_blank">YouTube</a> |
-    <a href="https://x.com" target="_blank">X</a> |
-    <a href="https://facebook.com" target="_blank">Facebook</a> |
-    <a href="https://linkedin.com" target="_blank">LinkedIn</a>
-  </p>
-<p style="margin-top:.5rem"><a href="https://t.me/+UmxXhJTKFCIxNDhh" target="_blank" rel="noopener">💬 @thol on Telegram</a></p>
-<p style="margin-top:.5rem"><a href="/follow/">🔗 Follow everywhere</a></p>
-</footer>
-
-
-<div id="geo-deals-container"></div>
-<script src="/geo-deals.js"></script>
-
-<div style="max-width:160px;margin:1.5rem auto;text-align:center">
-<script data-cfasync="false" type="text/javascript">
-  atOptions = {"key":"e13300f1ce92251ca254f5333f95afce","format":"iframe","height":300,"width":160,"params":{}};
-</script>
-<script data-cfasync="false" type="text/javascript" src="https://www.highrevenueformat.com/e13300f1ce92251ca254f5333f95afce/invoke.js"></script>
-</div>
-
-
+<p style="margin:2rem 0"><a href="/" style="color:#f7931a">← back to home</a></p>
 </main>
 </div>
+<script>
+(function(){
+  var HOST = document.getElementById("vendors");
 
-<section class="social-bar" aria-label="Follow and share">
-  <div class="sb-inner">
-    <div class="sb-row">
-      <span class="sb-label">Follow</span>
-      <a class="sb-chip" href="https://x.com/korerussbiz" target="_blank" rel="noopener me">𝕏 X</a><a class="sb-chip" href="https://www.youtube.com/channel/UCaidmoLam-G9ZwVVi3Xcpwg" target="_blank" rel="noopener me">▶ YouTube</a><a class="sb-chip" href="https://t.me/korerussbiz0" target="_blank" rel="noopener me">📣 Telegram</a><a class="sb-chip" href="https://t.me/+UmxXhJTKFCIxNDhh" target="_blank" rel="noopener me">💬 Group</a><a class="sb-chip" href="https://koreruss-music.vercel.app" target="_blank" rel="noopener me">🎵 Music</a>
-    </div>
-    <div class="sb-row">
-      <span class="sb-label">Share</span>
-      <a class="sb-chip sb-x" href="https://twitter.com/intent/tweet?url=https://onroadnow.pages.dev/food/&text=OnRoadNow%20Food,%20Delivery%20&%20Global%20Deals" target="_blank" rel="noopener">Share on X</a>
-      <a class="sb-chip" href="https://t.me/share/url?url=https://onroadnow.pages.dev/food/&text=OnRoadNow%20Food,%20Delivery%20&%20Global%20Deals" target="_blank" rel="noopener">Telegram</a>
-      <a class="sb-chip" href="https://wa.me/?text=OnRoadNow%20Food,%20Delivery%20&%20Global%20Deals%20https://onroadnow.pages.dev/food/" target="_blank" rel="noopener">WhatsApp</a>
-      <a class="sb-chip" href="https://www.facebook.com/sharer/sharer.php?u=https://onroadnow.pages.dev/food/" target="_blank" rel="noopener">Facebook</a>
-      <a class="sb-chip" href="https://www.linkedin.com/sharing/share-offsite/?url=https://onroadnow.pages.dev/food/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="sb-chip" href="https://www.reddit.com/submit?url=https://onroadnow.pages.dev/food/&title=OnRoadNow%20Food,%20Delivery%20&%20Global%20Deals" target="_blank" rel="noopener">Reddit</a>
-    </div>
-  </div>
-</section>
+  function card(v){
+    var photo;
+    if (v.photo) {
+      photo = '<img class="vendor-photo" src="' + v.photo + '" alt="' + v.name + '" loading="lazy" '
+            + 'onerror="this.outerHTML=\'<div class=&quot;vendor-photo-fallback&quot;>📷 Photo coming soon</div>\'">';
+    } else {
+      photo = '<div class="vendor-photo-fallback">📷 Photo coming soon</div>';
+    }
 
-<style>
-.social-bar{margin:2rem 0 0;padding:1rem 0;border-top:1px solid #2a2a2a}
-.sb-inner{max-width:1080px;margin:0 auto;padding:0 1.2rem}
-.sb-row{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.35rem 0}
-.sb-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#6b7280;min-width:52px}
-.sb-chip{display:inline-block;padding:.35rem .7rem;border:1px solid #2a2a2a;border-radius:20px;font-size:.82rem;color:#c0c0c0;text-decoration:none;transition:border-color .15s,color .15s}
-.sb-chip:hover{border-color:#f7931a;color:#f7931a}
-.sb-x{border-color:#f7931a;color:#f7931a}
-@media(max-width:600px){.sb-label{width:100%}}
-</style>
+    var map = '';
+    if (v.lat && v.lon) {
+      // OpenStreetMap embed — free, no key, no tracking
+      var bbox = [v.lon - 0.01, v.lat - 0.01, v.lon + 0.01, v.lat + 0.01].join(",");
+      map = '<div class="map-wrap"><iframe loading="lazy" '
+          + 'src="https://www.openstreetmap.org/export/embed.html?bbox=' + bbox + '&layer=mapnik&marker=' + v.lat + ',' + v.lon + '" '
+          + 'title="Map of ' + v.name + '"></iframe></div>';
+    }
 
+    var query = encodeURIComponent(v.maps_query || (v.name + " " + (v.area || "")));
+    var directions = 'https://www.google.com/maps/search/?api=1&query=' + query;
+
+    return '<article class="vendor-card">'
+      + photo
+      + '<div class="vendor-body">'
+      + '<h2>' + v.name + (v.status ? '<span class="status-badge">' + v.status + '</span>' : '') + '</h2>'
+      + (v.area ? '<div class="vendor-meta">📍 ' + v.area + '</div>' : '')
+      + (v.landmark ? '<div class="vendor-meta">🧭 ' + v.landmark + '</div>' : '')
+      + (v.hours ? '<div class="vendor-meta">🕒 ' + v.hours + '</div>' : '')
+      + '<p>' + v.description + '</p>'
+      + map
+      + '<div class="vendor-actions">'
+      + '<a class="btn-map" href="' + directions + '" target="_blank" rel="noopener">🗺️ Open in Maps</a>'
+      + '<a class="btn-directions" href="' + directions + '" target="_blank" rel="noopener">🚶 Get directions</a>'
+      + '</div></div></article>';
+  }
+
+  fetch('/data/food-vendors.json')
+    .then(function(r){return r.json();})
+    .then(function(d){
+      var list = (d.vendors || []).filter(function(v){return v.published !== false;});
+      if (!list.length) { HOST.innerHTML = '<p class="muted">No vendors listed yet.</p>'; return; }
+      HOST.innerHTML = list.map(card).join('');
+    })
+    .catch(function(e){ HOST.innerHTML = '<p class="muted">Could not load vendors: ' + e.message + '</p>'; });
+})();
+</script>
 </body></html>

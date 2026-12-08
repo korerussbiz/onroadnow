@@ -1,0 +1,32 @@
+{
+  "vendors": [
+    {
+      "id": "tixi-browns-cookshop",
+      "name": "Tixi Brown's Cookshop",
+      "description": "Local cookshop on Ramble Hill, near Gordon's Crossing. Home-style Jamaican cooking — the spot locals stop at on the way through.",
+      "photo": "/images/tixi-browns.jpg",
+      "area": "Ramble Hill, Gordon's Crossing",
+      "landmark": "On the Ramble Hill crossroad, by the train line — as you enter the area",
+      "lat": null,
+      "lon": null,
+      "maps_query": "Tixi Brown's Cookshop Ramble Hill Gordon's Crossing Jamaica",
+      "hours": "Ask locally — cookshops usually open for lunch",
+      "status": "Open",
+      "published": true
+    },
+    {
+      "id": "placeholder-2",
+      "name": "Another local spot (photo pending)",
+      "description": "Add the name, description and photo when you have them.",
+      "photo": "",
+      "area": "",
+      "landmark": "",
+      "lat": null,
+      "lon": null,
+      "maps_query": "",
+      "hours": "",
+      "status": "",
+      "published": false
+    }
+  ]
+}
