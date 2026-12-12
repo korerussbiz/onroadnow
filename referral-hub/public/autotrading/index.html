@@ -3,28 +3,104 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OnRoadNow — AutoTrading & KorerussBiz Hub</title>
+  <title>KorerussBiz AutoTrader — Live Engine</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #0d1117; color: #e6edf3; max-width: 820px; margin: 40px auto; padding: 0 20px; line-height: 1.6; }
+    body { font-family: system-ui, sans-serif; background: #0d1117; color: #e6edf3; max-width: 900px; margin: 30px auto; padding: 0 20px; line-height: 1.5; }
+    .nav { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .nav a { background: #21262d; color: #58a6ff; padding: 8px 14px; border-radius: 6px; text-decoration: none; font-weight: 600; border: 1px solid #30363d; }
     .card { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
-    a.btn { display: inline-block; background: #238636; color: #fff; padding: 10px 16px; border-radius: 6px; text-decoration: none; margin: 6px 10px 6px 0; font-weight: 600; }
-    a.btn.alt { background: #1f6feb; }
-    code { background: #0d1117; padding: 6px 10px; border-radius: 4px; word-break: break-all; display: block; margin-top: 6px; color: #58a6ff; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 700; background: #238636; color: #fff; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #30363d; }
+    .buy { color: #3fb950; font-weight: bold; }
+    .sell { color: #f85149; font-weight: bold; }
+    .hold { color: #8b949e; }
   </style>
 </head>
 <body>
-  <h1>OnRoadNow & KorerussBiz Hub</h1>
-  <div class="card">
-    <h2>Active Pages & AutoTrading Links</h2>
-    <a class="btn" href="/autotrading/">AutoTrading Hub (/autotrading)</a>
-    <a class="btn" href="/autotrader/">KorerussBiz AutoTrader App (/autotrader)</a>
-    <a class="btn alt" href="https://binance.com" target="_blank">Binance Earn & Referral</a>
+  <div class="nav">
+    <a href="/">← Home</a>
+    <a href="/autotrading/">AutoTrading Hub</a>
+    <a href="/signals.html">Signals</a>
+    <a href="/pay.html">Checkout</a>
   </div>
+
+  <h1>KorerussBiz AutoTrader Engine <span id="mode-badge" class="badge">CONNECTING...</span></h1>
+
   <div class="card">
-    <h2>Direct Crypto Payout Addresses</h2>
-    <p><strong>EVM (BSC / ETH / Base):</strong><code>0xed995aa5db14ba1e654c6a0df54ec66b615e517d</code></p>
-    <p><strong>Solana (SOL):</strong><code>8L6WisBCDSA2Cv4fgMhron36JvxVfA77p2RgKY5cExSL</code></p>
-    <p><strong>Bitcoin (BTC):</strong><code>bc1qh6m2xe7tj86z9e37y0828l7fj5fvnw4d0k0lp2</code></p>
+    <h2>Engine Telemetry</h2>
+    <p><strong>Strategy:</strong> <span id="strategy">EMA_MOMENTUM_SCALP</span> | <strong>Status:</strong> <span id="status">Loading...</span></p>
+    <p><strong>Active Balance (USDT):</strong> $<span id="balance">--</span> | <strong>Last Market Scan:</strong> <span id="last-scan">--</span></p>
   </div>
+
+  <div class="card">
+    <h2>Live Market Scanner (15m EMA Crossover)</h2>
+    <table>
+      <thead>
+        <tr><th>Pair</th><th>Price (USDT)</th><th>24h %</th><th>EMA 7</th><th>EMA 20</th><th>Signal</th></tr>
+      </thead>
+      <tbody id="market-rows">
+        <tr><td colspan="6">Fetching live market feed from Koyeb engine...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Recent Automated Executions</h2>
+    <table>
+      <thead>
+        <tr><th>Time</th><th>Side</th><th>Pair</th><th>Price</th><th>Qty</th><th>P&L</th></tr>
+      </thead>
+      <tbody id="trade-rows">
+        <tr><td colspan="6">No executions recorded in current session.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    const API_BASE = 'https://koyeb.app';
+    async function refreshDashboard() {
+      try {
+        const res = await fetch(`${API_BASE}/api/trader/status`);
+        const data = await res.json();
+        document.getElementById('mode-badge').textContent = `${data.mode} MODE`;
+        document.getElementById('status').textContent = data.running ? 'ACTIVE' : 'PAUSED';
+        document.getElementById('balance').textContent = Number(data.balanceUSDT).toFixed(2);
+        document.getElementById('last-scan').textContent = data.lastScan || 'Pending';
+
+        const tbody = document.getElementById('market-rows');
+        const entries = Object.entries(data.marketData || {});
+        if (entries.length) {
+          tbody.innerHTML = entries.map(([pair, info]) => {
+            const cls = info.signal.toLowerCase();
+            return `<tr>
+              <td><strong>${pair}</strong></td>
+              <td>$${Number(info.price).toLocaleString()}</td>
+              <td>${Number(info.change24h).toFixed(2)}%</td>
+              <td>${info.ema7}</td>
+              <td>${info.ema20}</td>
+              <td class="${cls}">${info.signal}</td>
+            </tr>`;
+          }).join('');
+        }
+
+        const tradeBody = document.getElementById('trade-rows');
+        if (data.recentTrades && data.recentTrades.length) {
+          tradeBody.innerHTML = data.recentTrades.map(t => `<tr>
+            <td>${new Date(t.time).toLocaleTimeString()}</td>
+            <td class="${t.side.toLowerCase()}">${t.side}</td>
+            <td>${t.symbol}</td>
+            <td>$${t.price}</td>
+            <td>${t.qty}</td>
+            <td>$${t.pnl}</td>
+          </tr>`).join('');
+        }
+      } catch (e) {
+        document.getElementById('status').textContent = 'Reconnecting to backend...';
+      }
+    }
+    refreshDashboard();
+    setInterval(refreshDashboard, 15000);
+  </script>
 </body>
 </html>
