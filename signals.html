@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signals & Tools – Korerussbiz</title>
+  <meta name="description" content="Trading signals, AI tools, and Python scripts by Korerussbiz. Crypto market analysis and automated trading solutions.">
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --surface: #1a1a1a;
+      --primary: #f7931a;
+      --accent: #9945FF;
+      --text: #e0e0e0;
+      --muted: #888;
+      --border: #2a2a2a;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { background:var(--bg); color:var(--text); font-family:'Segoe UI',system-ui,sans-serif; line-height:1.6; }
+    a { color:var(--primary); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+
+    nav { position:sticky; top:0; z-index:1000; background:var(--surface); border-bottom:1px solid var(--border); padding:12px 20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+    nav .logo { font-size:1.3em; font-weight:700; color:var(--primary); }
+    nav .links { display:flex; gap:20px; flex-wrap:wrap; }
+    nav .links a { color:var(--text); font-size:0.9em; transition:0.3s; }
+    nav .links a:hover { color:var(--primary); }
+
+    .hero { text-align:center; padding:60px 20px 40px; background:linear-gradient(135deg, #1a1a2e, #0a0a0a); }
+    .hero h1 { font-size:2.5em; margin-bottom:10px; background:linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .hero p { font-size:1.1em; color:var(--muted); max-width:600px; margin:0 auto 20px; }
+
+    section { max-width:1100px; margin:40px auto; padding:0 20px; }
+    .section-title { font-size:1.8em; margin-bottom:20px; color:#fff; border-bottom:2px solid var(--primary); display:inline-block; padding-bottom:5px; }
+
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:20px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px; transition:0.3s; }
+    .card:hover { border-color:var(--primary); }
+    .card h3 { color:var(--primary); margin-bottom:10px; }
+    .card p { color:var(--muted); font-size:0.95em; }
+
+    .btn { display:inline-block; padding:12px 28px; border-radius:30px; font-weight:600; margin:5px; transition:0.3s; }
+    .btn-primary { background:var(--primary); color:#000; }
+    .btn-accent { background:var(--accent); color:#fff; }
+    .btn-outline { border:2px solid var(--primary); color:var(--primary); }
+    .btn:hover { transform:translateY(-2px); box-shadow:0 4px 15px rgba(247,147,26,0.3); }
+
+    footer { background:var(--surface); border-top:1px solid var(--border); padding:30px 20px; text-align:center; color:var(--muted); font-size:0.9em; margin-top:40px; }
+    footer a { color:var(--primary); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">⚡ Korerussbiz</div>
+  <div class="links">
+    <a href="/">Home</a>
+    <a href="/#music">Music</a>
+    <a href="/#crypto">Crypto</a>
+    <a href="/#nfts">NFTs</a>
+    <a href="/#mining">Mining</a>
+    <a href="/signals.html">Signals</a>
+    <a href="/pay.html">💳 Pay with Crypto</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>📈 Trading Signals & Tools</h1>
+  <p>AI-powered market analysis, automated trading scripts, and crypto signals for BSC, Solana, and Ethereum.</p>
+</div>
+
+<section>
+  <h2 class="section-title">Active Signals</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>🟢 BSC Momentum Scanner</h3>
+      <p>Scans BSC for tokens with volume > $10k and price drop >5% – potential bounce candidates.</p>
+      <p><strong>Status:</strong> Ready in Termux</p>
+      <a href="https://onroadnow-ggpe.vercel.app/crypto/crypto/github.com/korerussbiz/koreruss-music/blob/main/bsc_scanner.py" class="btn btn-outline" style="margin-top:10px;">View Code</a>
+    </div>
+    <div class="card">
+      <h3>🟡 Solana Token Hunter</h3>
+      <p>Deep scans Solana for spam tokens, lost SPL tokens, and recoverable assets.</p>
+      <p><strong>Status:</strong> Fully automated</p>
+      <a href="https://onroadnow-ggpe.vercel.app/crypto/crypto/github.com/korerussbiz/koreruss-music" class="btn btn-outline" style="margin-top:10px;">View Code</a>
+    </div>
+    <div class="card">
+      <h3>🟠 AI Chat Assistant</h3>
+      <p>Local Mistral / Ollama CLI for real-time crypto insights and market analysis.</p>
+      <p><strong>Scripts:</strong> mistral_chat.py, mistral_cli.py</p>
+      <a href="https://onroadnow-ggpe.vercel.app/crypto/crypto/github.com/korerussbiz/koreruss-music" class="btn btn-outline" style="margin-top:10px;">View Code</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Python Trading Tools</h2>
+  <div class="grid">
+    <div class="card"><h3>BSC Scanner</h3><p>Live DEX screener for trending tokens.</p><a href="https://onroadnow-ggpe.vercel.app/crypto/crypto/github.com/korerussbiz/koreruss-music">GitHub</a></div>
+    <div class="card"><h3>Token Deployer</h3><p>Deploy custom tokens on BSC, Polygon, and other EVM chains.</p><a href="https://onroadnow-ggpe.vercel.app/crypto/crypto/github.com/korerussbiz/koreruss-music">GitHub</a></div>
+    <div class="card"><h3>NFT Generator</h3><p>Create video-based NFTs from your music tracks.</p><a href="https://onroadnow-ggpe.vercel.app/crypto/crypto/github.com/korerussbiz/koreruss-music">GitHub</a></div>
+    <div class="card"><h3>Music Visualizer</h3><p>Beat-synced video montages from your audio files.</p><a href="https://onroadnow-ggpe.vercel.app/crypto/crypto/github.com/korerussbiz/koreruss-music">GitHub</a></div>
+    <div class="card"><h3>Swarm Graphics</h3><p>Generate animated GIF/MP4 from logos.</p><a href="https://onroadnow-ggpe.vercel.app/crypto/crypto/github.com/korerussbiz/koreruss-music">GitHub</a></div>
+    <div class="card"><h3>Smart Contract Deployer</h3><p>Deploy and manage Solana programs.</p><a href="https://onroadnow-ggpe.vercel.app/crypto/crypto/github.com/korerussbiz/koreruss-music">GitHub</a></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Get the Code</h2>
+  <p>All scripts are available on GitHub. Clone the repo and run them in Termux or any Python environment.</p>
+  <a href="https://onroadnow-ggpe.vercel.app/crypto/crypto/github.com/korerussbiz/koreruss-music" class="btn btn-accent">⭐ Star on GitHub</a>
+  <a href="https://onroadnow-ggpe.vercel.app/crypto/crypto/github.com/korerussbiz/korerussbiz-signals" class="btn btn-outline">📁 Signals Repo</a>
+</section>
+
+<footer>
+  <p>© 2026 Korerussbiz. All rights reserved. | BMI Member | Crypto Entrepreneur</p>
+  <p>📧 korerussbiz@gmail.com | 🔗 <a href="https://onroadnow-ggpe.vercel.app/crypto/crypto/github.com/korerussbiz/koreruss-music">GitHub</a></p>
+</footer>
+
+</body>
+</html>
